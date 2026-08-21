@@ -34,8 +34,13 @@ jobs:
       - name: Make Maven wrapper executable
         run: chmod +x mvnw
 
-      - name: Build and run unit tests
-        run: ./mvnw clean verify
+      - name: Build, test and SonarCloud analysis
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: >
+          ./mvnw clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:3.9.1.2184:sonar
+          -Dsonar.organization=rahulkr1510
+          -Dsonar.projectKey=rahulkr1510_gitactionci
 
       - name: Upload test results
         if: always()
