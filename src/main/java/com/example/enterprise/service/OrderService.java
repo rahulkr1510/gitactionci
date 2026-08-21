@@ -13,6 +13,6 @@ public class OrderService {
             throw new IllegalArgumentException("Quantity must be greater than zero");
         }
 
-        return price + quantity;
+        return price * quantity;
     }
 }
